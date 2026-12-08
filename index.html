@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101820" />
+  <title>BrilliantMove — Chess Analysis</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">BM</div>
+    <div>
+      <div class="brand">BrilliantMove</div>
+      <div class="tagline">ANÁLISE TÁTICA • VITÓRIA + BRILHANTISMO</div>
+    </div>
+    <span class="version">WEB v1.0</span>
+  </header>
+
+  <main class="layout">
+    <section class="board-panel panel">
+      <div class="panel-heading">
+        <div><span class="eyebrow">TABULEIRO DE ESTUDO</span><h1>Encontre o lance extraordinário.</h1></div>
+        <span id="engineStatus" class="status"><i></i> Engine desconectada</span>
+      </div>
+
+      <div class="board-wrap">
+        <div id="coordinatesLeft" class="coordinates left"></div>
+        <div>
+          <div id="chessboard" class="chessboard" aria-label="Tabuleiro de xadrez"></div>
+          <div id="coordinatesBottom" class="coordinates bottom"></div>
+        </div>
+      </div>
+
+      <div class="board-controls">
+        <button id="newGameBtn" class="button secondary">Nova posição</button>
+        <button id="undoBtn" class="button secondary">Desfazer</button>
+        <button id="flipBtn" class="button secondary">Girar tabuleiro</button>
+        <button id="analyzeBtn" class="button primary">✦ Analisar posição</button>
+      </div>
+      <p id="boardMessage" class="hint">Clique em uma peça e depois na casa de destino. Use o tabuleiro em estudos ou partidas próprias.</p>
+    </section>
+
+    <aside class="side-column">
+      <section class="panel recommendation">
+        <span class="eyebrow">RECOMENDAÇÃO DA ENGINE</span>
+        <div id="recommendationTitle" class="recommendation-title">Aguardando análise</div>
+        <div id="bestMove" class="best-move">—</div>
+        <p id="recommendationText" class="muted">Analise a posição para receber o melhor lance encontrado.</p>
+        <div class="eval-row"><span>Avaliação</span><strong id="evaluation">—</strong></div>
+        <div class="meter"><div id="evalMeter"></div></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-title"><span class="eyebrow">ANÁLISE DE PARTIDA</span><span class="pill">PGN</span></div>
+        <p class="muted small">Cole uma partida concluída em formato PGN para analisar os lances e localizar oportunidades táticas.</p>
+        <textarea id="pgnInput" spellcheck="false" placeholder='[Event "Minha partida"]&#10;1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 ...'></textarea>
+        <div class="inline-actions">
+          <button id="loadPgnBtn" class="button secondary">Carregar PGN</button>
+          <button id="analyzeGameBtn" class="button primary">Analisar partida</button>
+        </div>
+        <div id="gameProgress" class="progress hidden"><div id="progressFill"></div></div>
+        <div id="gameStatus" class="hint">Nenhuma partida carregada.</div>
+      </section>
+
+      <section class="panel">
+        <div class="section-title"><span class="eyebrow">HISTÓRICO DE LANCES</span><span id="moveCount" class="pill">0 lances</span></div>
+        <div id="moveList" class="move-list"><span class="muted small">Os lances aparecerão aqui.</span></div>
+      </section>
+    </aside>
+  </main>
+
+  <footer>BrilliantMove Web v1.0 <span>Stockfish API • Chess.js</span></footer>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
